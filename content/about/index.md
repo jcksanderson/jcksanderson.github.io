@@ -3,15 +3,22 @@ title: "about"
 layout: "custom"
 ---
 
-This site is ever evolving (say once per month). I want it to be minimal, fast, and user-friendly. The design is largely inspired by the personal website of [Alexander Paulin](https://math.berkeley.edu/~apaulin/index.html) and partially by [Henry Josephson](https://www.henryjosephson.com/) and [Daniel Paleka](https://danielpaleka.com/).
+This is my website; it is ever evolving. I aim to keep it minimal, fast, and user-friendly. The design is largely inspired by the websites of [Alexander Paulin](https://math.berkeley.edu/~apaulin/index.html), [Daniel Paleka](https://danielpaleka.com/), [Anastasia Wei](https://anastasiakwei.github.io/), and the previous website of [Henry Josephson](https://www.henryjosephson.com/).
 
-Here are some facts about me:
-- I'm a big fan of the Chicago Bears and Cubs
+What first got me into computer science was data visualization. I was especially influenced by visualizations from [Cedric Scherer](https://www.cedricscherer.com/2021/06/06/visualizing-distributions-with-raincloud-plots-and-how-to-create-them-with-ggplot2/) and [Terrence Teo](https://www.visualcapitalist.com/cp/population-density-patterns-countries/). Check out the favorite visualizations I made below (click to zoom)!
+
+{{< gallery zoom=true >}}
+  <img src="images/nyc-street-trees_markup.webp" class="grid-w50" />
+  <img src="images/avg-units_markup.webp" class="grid-w50" />
+{{< /gallery >}}
+
+Nowadays, though, I'm an AI safety guy. I first got involved in autumn 2024, being one of the 20(ish) students in the inaugural [UChicago AI Safety](https://uchicagoaisafety.com/) intro fellowship (now called "AI Safety Fundamentals"). There was a mixup with the meeting assignments and I ended up being assigned to a different facilitator after the first week, but I chose to decline this reassignment because I really liked my first meeting's facilitator---[Zephy Roe](https://zephaniahdev.com/). 
+
+Here are some other facts about me:
+- I'm a big fan of the Chicago Bears (and an average fan of the Cubs)
 - I play the ukulele
 - I'm an avid neovim user
 - [I love crows!]({{< ref "fun/crows.md" >}})
-
-If you have a fun fact you'd like me to put here, shoot me an email! 
 
 ***
 

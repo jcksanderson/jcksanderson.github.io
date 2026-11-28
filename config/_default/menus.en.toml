@@ -35,11 +35,6 @@
  url = "/notes/"
  weight = 40
 
-[[main]]
- name="cv"
- url = "/cv.pdf"
- weight = 50
-
 
 
 #[[main]]

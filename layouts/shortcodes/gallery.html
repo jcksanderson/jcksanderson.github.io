@@ -1,0 +1,68 @@
+{{- /*
+  Override of Blowfish's gallery shortcode.
+
+  - Local/remote raster images are compressed: the grid shows a <=1400px-wide WebP
+    instead of the original file.
+  - Optional click-to-zoom, off by default:
+      {{< gallery zoom=true >}} ... {{< /gallery >}}
+    Zoomed images load a <=2800px-wide WebP only when clicked (a WebP source
+    that is already <=2800px is served as-is, without re-compressing).
+*/ -}}
+{{ $id := delimit (slice "gallery" (partial "functions/uid.html" .)) "-" -}}
+{{ $zoom := eq (printf "%v" (.Get "zoom")) "true" -}}
+{{ $content := .Inner -}}
+
+{{/* find all img tags */}}
+{{ range findRE `<img\s+[^>]*>` $content -}}
+  {{ $imgTag := . -}}
+  {{/* extract src attribute */}}
+  {{ with findRESubmatch `src=['"]([^'"]+)['"]` $imgTag -}}
+    {{ $srcAttr := index (index . 0) 0 -}}
+    {{ $srcValue := index (index . 0) 1 -}}
+
+    {{ $img := false -}}
+    {{ if or (hasPrefix $srcValue "http://") (hasPrefix $srcValue "https://") -}}
+      {{ with resources.GetRemote $srcValue -}}{{ $img = . -}}{{ end -}}
+    {{ else -}}
+      {{ with $.Page.Resources.GetMatch $srcValue -}}
+        {{ $img = . -}}
+      {{ else -}}
+        {{ with resources.GetMatch $srcValue -}}{{ $img = . -}}{{ end -}}
+      {{ end -}}
+    {{ end -}}
+
+    {{ $newAttrs := printf `src="%s"` $srcValue -}}
+    {{ if $img -}}
+      {{ if in (slice "png" "jpeg" "webp") $img.MediaType.SubType -}}
+        {{ $thumb := cond (gt $img.Width 1400) ($img.Resize "1400x webp q82") ($img.Process "webp q82") -}}
+        {{ $newAttrs = printf `src="%s" width="%d" height="%d"` $thumb.RelPermalink $thumb.Width $thumb.Height -}}
+        {{ if $zoom -}}
+          {{ $full := $img -}}
+          {{ if gt $img.Width 2800 -}}
+            {{ $full = $img.Resize "2800x webp q85" -}}
+          {{ else if ne $img.MediaType.SubType "webp" -}}
+            {{ $full = $img.Process "webp q88" -}}
+          {{ end -}}
+          {{ $newAttrs = printf `%s data-zoom-src="%s"` $newAttrs $full.RelPermalink -}}
+        {{ end -}}
+      {{ else -}}
+        {{ $newAttrs = printf `src="%s"` $img.RelPermalink -}}
+      {{ end -}}
+    {{ end -}}
+
+    {{ $newTag := replace $imgTag $srcAttr $newAttrs -}}
+    {{ $content = replace $content $imgTag $newTag -}}
+  {{ end -}}
+{{ end -}}
+
+{{ if not .Parent }}<div class="width-patch"></div>{{ end }}
+<div id="{{- $id -}}" class="gallery{{ if $zoom }} gallery-zoom{{ end }}">
+  {{ $content | safeHTML -}}
+</div>
+
+{{- /* Included once per zoom gallery; the script itself guards against running twice.
+       (A Page.Store "already loaded" flag would survive dev-server rebuilds and drop the tag.) */ -}}
+{{ if $zoom -}}
+  {{ $js := resources.Get "js/gallery-zoom.js" | resources.Minify | resources.Fingerprint "sha256" -}}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end -}}

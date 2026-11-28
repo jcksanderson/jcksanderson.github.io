@@ -3,6 +3,11 @@ title: "current thoughts"
 layout: "custom"
 ---
 
+## November 28, 2026
+Big website redesign! Added a classic Malevich piece to the home page, made the font a bit bigger everywhere (I'm all about readability), and made the light mode background more of a canvas color. 
+
+Also, wow re: my Riemann hypothesis prediction---only took a week, yet I gave the labs 59! (No factorial intended.) So now I'm upping the stakes to predicting that *P vs. NP will be solved by the end of January 2027.* In truth, I'm expecting some lab to announce a result on this problem around Christmas 2026, but I believe it is somewhat peskier than the other Millenium problems that have been solved so far, so I'm adding a month of grace. 
+
 ## November 13, 2026
 Some predictions:
 1. Current LLMs don't have the juice (i.e., barring a major algorithmic advancement---which I think we are likely not to see---there will not be an intelligence explosion in 2027)

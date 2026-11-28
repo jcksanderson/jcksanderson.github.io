@@ -67,12 +67,12 @@ body {
   border-radius: 4px;
 }
 
-/* Light mode styles (default) */
+/* Light mode styles (default): darker tints of the canvas background */
 .collapsible:hover {
-  background-color: #eeeeee;
+  background-color: #dfdace;
 }
 .collapsible.active {
-  background-color: #eeeeee;
+  background-color: #dfdace;
   margin-bottom: 0;
   border-radius: 4px 4px 0 0;
   text-decoration: none;
@@ -84,7 +84,7 @@ body {
   margin-bottom: 0.65em;
   padding: 0.5em 0.4em;
   border-radius: 0 0 4px 4px;
-  background-color: #f8f8f8;
+  background-color: #e5e1d6;
 }
 .prose .collapsible-content p {
   margin-top: 0.35em;
@@ -113,11 +113,12 @@ html {
   overflow-y: scroll;
 }
 
-/* less vertal gap between the lines of text in a paragraph */
+/* less vertal gap between the lines of text in a paragraph; modest gap between
+   paragraphs (posts override this with a larger gap, the home intro with 0.75em) */
 .prose p {
   line-height: 1.7;
   margin-top: 0.25em;
-  margin-bottom: 0.25em;
+  margin-bottom: 0.5em;
 }
 
 /* a bit more room between paragraphs on the home page only (content/_index.md) */
@@ -130,6 +131,12 @@ html {
 .prose ol li {
   margin: 0 0 0 0;
   padding: 0 0 0 0;
+}
+
+/* a little less space above and below horizontal rules (*** in markdown); theme default is 3em */
+.prose hr {
+  margin-top: 2.25em;
+  margin-bottom: 2.25em;
 }
 
 /* less space between bullet lists and text surrounding them */
@@ -152,6 +159,13 @@ html {
 
 .max-w-custom {
   max-width: 54rem;
+}
+
+/* reading text size: posts and standalone pages (about, notes, ...) match the
+   home intro at 1.2rem; headings, code, etc. scale with it (em-based) */
+.blog-content.prose,
+.page-content.prose {
+  font-size: 1.2rem;
 }
 
 .blog-content.prose p {
@@ -241,7 +255,7 @@ html {
 /* ToC link colors: gray text, purple underline on active section */
 #TableOfContents a {
   color: #52525b;
-  font-size: 0.96rem;
+  font-size: 1.02rem;   /* scaled with the 1.2rem reading text */
 }
 .dark #TableOfContents a {
   color: #a1a1aa;
@@ -258,7 +272,7 @@ html {
   position: absolute;
   left: 0;
   right: 0;
-  font-size: 0.82rem;
+  font-size: 0.875rem;  /* scaled with the 1.2rem reading text */
   line-height: 1.5;
   color: #52525b;
 }
@@ -285,8 +299,155 @@ html {
   margin-top: 0.25em;
 }
 
+/* Header nav links (about, posts, ...): a bit larger to match the 1.2rem body text */
+.main-menu nav > a > span {
+  font-size: 1.15rem;
+}
+
 /* Navigation arrows (scroll-to-top, pagination) use system font */
 #scroll-to-top a,
 span[class*="rotate-180"] {
   font-family: system-ui, sans-serif;
+}
+
+/* ------------------------------------------------------------------
+   Canvas colors (site-wide), after Malevich's "Airplane Flying".
+   Overrides the congo scheme's page background: white -> canvas off-white
+   in light mode, and a slightly lighter warm gray in dark mode.
+   ------------------------------------------------------------------ */
+:root {
+  --color-neutral: 236, 232, 222;      /* light-mode page background */
+  --color-neutral-800: 43, 43, 46;     /* dark-mode page background */
+
+  --m-black: #22262b;
+  --m-yellow: #e9a514;
+  --m-red: #e2321f;
+  --m-blue: #23248a;
+  --m-caption: #6b665c;
+}
+.dark {
+  --m-black: #e6e0d2;                  /* black blocks turn cream in dark mode */
+  --m-yellow: #e9a514;
+  --m-red: #e8452f;
+  --m-blue: #5563d6;
+  --m-caption: #9a958b;
+}
+
+/* ------------------------------------------------------------------
+   Home page: text on the left, animated composition on the right (40/60),
+   both within the header's width.
+   ------------------------------------------------------------------ */
+.home-split {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: 4rem;
+  align-items: center;
+  /* fill the window below the header so the split sits vertically centered */
+  min-height: calc(100vh - 11rem);
+  padding: 1rem 0 2rem;
+}
+
+.prose .home-intro p {
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+.prose .home-email {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-top: 1.25em;
+}
+
+.home-art {
+  margin: 0;
+  position: sticky;
+  top: 1.5rem;
+  align-self: center;
+}
+.home-art svg {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 1830;   /* the canvas, with its border partly cropped */
+  max-height: calc(100vh - 12rem);
+  display: block;
+  overflow: visible;            /* drift and fly-in may poke past the crop */
+}
+.home-art figcaption {
+  padding: 0.25rem 0 0.75rem;
+  text-align: right;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--m-caption);
+}
+.home-art figcaption a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.m-black  { fill: var(--m-black); }
+.m-yellow { fill: var(--m-yellow); }
+.m-red    { fill: var(--m-red); }
+.m-blue   { fill: var(--m-blue); }
+.home-art polygon { transition: fill 0.4s; }
+
+/* below lg: stack, art under the text */
+@media (max-width: 1023px) {
+  .home-split {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding-top: 1rem;
+  }
+  .home-art {
+    position: relative;
+    top: 0;
+  }
+  .home-art svg {
+    max-height: 80vh;
+  }
+  .home-art figcaption {
+    padding-bottom: 2rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Gallery click-to-zoom (opt in per gallery: {{< gallery zoom=true >}})
+   ------------------------------------------------------------------ */
+.gallery-zoom img {
+  cursor: zoom-in;
+}
+.zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3vh 3vw;
+  background: rgba(var(--color-neutral), 0.94);
+  cursor: zoom-out;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.dark .zoom-overlay {
+  background: rgba(var(--color-neutral-800), 0.94);
+}
+.zoom-overlay.is-open {
+  opacity: 1;
+}
+.zoom-overlay img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+  transform: scale(0.97);
+  transition: transform 0.2s ease;
+}
+.zoom-overlay.is-open img {
+  transform: scale(1);
+}
+.zoom-overlay:focus {
+  outline: none;
 }
