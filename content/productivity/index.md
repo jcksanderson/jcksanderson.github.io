@@ -9,10 +9,19 @@ I started keeping a timeline of my systems and routines to see how things have c
 ## timeline
 You can click on the tools/systems/etc. below to see my thoughts on them. Any date that doesn't have an end means I'm still using it.
 
+{{< collapsible title="Fantastical (November 2026-November 2026)" >}}
 
-{{< collapsible title="Post-its (June 2026)" >}}
+[Fantastical](https://flexibits.com/fantastical) felt like the perfect calendar for someone who literally has a "productivity" tab on their personal website, but to my surprise, it was basically DOA. Why? Because nothing compares to [Todoist](https://www.todoist.com/); see more [here]({{< ref "posts/todoist.md" >}})
+
+{{< /collapsible >}}
+
+
+
+{{< collapsible title="Post-its (June 2026-August 2026)" >}}
 
 I've started experimenting with writing down short-term self-commitments on Post-its. For example, if I plan to read papers from 9:45 to 11:00, I will literally write "Read Papers 9:45 -- 11:00" on a Post-it and stick it on my wall/computer/etc. I find it makes the commitment a) feel more real and thus b) harder to forget or ignore.
+
+*Update:* this just didn't really stick (no pun intended). Just a bit too much friction. 
 
 {{< /collapsible >}}
 
@@ -96,6 +105,8 @@ I had used Todoist for a bit before, but I tried to make it very low friction to
 This is probably the single best decision I've ever made. Thank you Drew Gooden. My limit is 5 opens/app, 7 minutes each (for all social media). 
 
 After a year, I usually don't even reach 1 open for each app.
+
+*Update June 2026:* DID YOU KNOW THEY HAVE A MAC APP TOO? THE GOATS!!!!
 
 {{< /collapsible >}}
 
