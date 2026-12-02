@@ -8,7 +8,7 @@ I recently lost my 668-day LinkedIn Games streak (well, for games released while
 
 But the past few months I really wasn't enjoying playing them. It was ~ten minutes of my morning that I didn't care about and only did so some number would tick up. Plus, it's been obvious for a while that the LinkedIn games, NYT games, Snapchat streaks etc. only exist to get you on the platform every day; there's no valor in being being a LinkedIn warrior. But I couldn't stop---I was addicted. It was my [own personal brand of heroine](https://www.youtube.com/watch?v=e9o8m1ABAGY). 
 
-Ok not really. But I did accidentally lose the streak a week ago and since then, my life is marginally, yet unequivocally, better. I highly recommend reconsidering your relationship with systems that vacuously reward daily logins.
+Ok, not really. But I did accidentally lose the streak a week ago and since then, my life is marginally, yet unequivocally, better. I highly recommend reconsidering your relationship with systems that vacuously reward daily logins.
 
 ![668-day LinkedIn Games Streak](images/linkedin-streak.png)
 {style="width:60%; margin: 0 auto;"}
