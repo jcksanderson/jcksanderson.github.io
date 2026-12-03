@@ -14,11 +14,25 @@ What first got me into computer science was data visualization. I was especially
 
 Nowadays, though, I'm an AI safety guy. I first got involved in autumn 2024, being one of the 20(ish) students in the inaugural [UChicago AI Safety](https://uchicagoaisafety.com/) intro fellowship (now called "AI Safety Fundamentals"). There was a mixup with the meeting assignments and I ended up being assigned to a different facilitator after the first week, but I chose to decline this reassignment because I really liked my first meeting's facilitator---[Zephy Roe](https://zephaniahdev.com/). 
 
-Here are some other facts about me:
+Other facts about me:
 - I'm a big fan of the Chicago Bears (and an average fan of the Cubs)
 - I play the ukulele
 - I'm an avid neovim user
 - [I love crows!]({{< ref "fun/crows.md" >}})
+- I keep a collection of [notes from some of my classes](/notes/).
+
+***
+
+## What do I look like
+
+Here are some pictures of me:
+
+{{< gallery zoom=true >}}
+  <img src="images/bears_2022.jpg" class="grid-w50" />
+  <img src="images/bears_2025.png" class="grid-w50" />
+{{< /gallery >}}
+
+The left picture is from the 2022 Bears vs. Bills game, which had a kickoff temp of 9°F (-12.8°C) and wind chill of -12°F (-24.4°C). The right is from the 2025 Bears vs. Browns game, which ahd a kickoff temp of 8°F (-13.3°C) and wind chill of 1°F (-17.2°C). That makes them the sixth and fourth coldest Bears home games since 1971, respectively.
 
 ***
 

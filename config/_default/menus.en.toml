@@ -31,8 +31,8 @@
  url = "https://scholar.google.com/citations?user=xt0UL38AAAAJ&hl=en&oi=sra"
 
 [[main]]
- name = "notes"
- url = "/notes/"
+ name = "thoughts"
+ url = "/thoughts/"
  weight = 40
 
 
