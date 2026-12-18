@@ -1,7 +1,7 @@
 ---
 title: "You can always speak slower"
 summary: "An easy win for public speaking"
-date: 2026-12-16
+date: 2026-12-18
 showdate: true
 ---
 
