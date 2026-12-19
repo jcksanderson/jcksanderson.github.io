@@ -3,7 +3,7 @@ title: "about"
 layout: "custom"
 ---
 
-This is my website; it is ever evolving. I aim to keep it minimal, fast, and user-friendly. The design is largely inspired by the websites of [Alexander Paulin](https://math.berkeley.edu/~apaulin/index.html), [Daniel Paleka](https://danielpaleka.com/), [Anastasia Wei](https://anastasiakwei.github.io/), and the previous website of [Henry Josephson](https://www.henryjosephson.com/).
+This is my website! I aim to keep it minimal, fast, and user-friendly. The design is largely inspired by the websites of [Alexander Paulin](https://math.berkeley.edu/~apaulin/index.html), [Daniel Paleka](https://danielpaleka.com/), [Anastasia Wei](https://anastasiakwei.github.io/), and the previous website of [Henry Josephson](https://www.henryjosephson.com/).
 
 What first got me into computer science was data visualization. I was especially influenced by visualizations from [Cedric Scherer](https://www.cedricscherer.com/2021/06/06/visualizing-distributions-with-raincloud-plots-and-how-to-create-them-with-ggplot2/) and [Terrence Teo](https://www.visualcapitalist.com/cp/population-density-patterns-countries/). Check out the favorite visualizations I made below (click to zoom)!
 
@@ -23,7 +23,7 @@ Other facts about me:
 
 ***
 
-## What do I look like
+## What I look like
 
 Here are some pictures of me:
 
